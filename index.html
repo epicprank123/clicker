@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker Game - 35+ Anger Levels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .currency {
+            font-size: 2em;
+            margin: 20px 0;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .click-btn {
+            font-size: 5em;
+            padding: 40px 80px;
+            margin: 30px 0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #1a1a2e;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+            background: linear-gradient(45deg, #00d9ff, #00ff88);
+            user-select: none;
+            -webkit-user-select: none;
+            line-height: 1;
+        }
+
+        .click-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.5);
+        }
+
+        .click-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Shake animations for all 35 levels */
+        @keyframes shake-1 {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-3px) rotate(-2deg); }
+            75% { transform: translateX(3px) rotate(2deg); }
+        }
+
+        @keyframes shake-2 {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-5px) rotate(-3deg); }
+            75% { transform: translateX(5px) rotate(3deg); }
+        }
+
+        @keyframes shake-3 {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-7px) rotate(-5deg); }
+            75% { transform: translateX(7px) rotate(5deg); }
+        }
+
+        @keyframes shake-4 {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-10px) rotate(-8deg); }
+            75% { transform: translateX(10px) rotate(8deg); }
+        }
+
+        @keyframes shake-5 {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-12px) rotate(-10deg) scale(1.05); }
+            75% { transform: translateX(12px) rotate(10deg) scale(1.05); }
+        }
+
+        @keyframes shake-6 {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-15px) rotate(-12deg) scale(1.1); }
+            75% { transform: translateX(15px) rotate(12deg) scale(1.1); }
+        }
+
+        @keyframes shake-7 {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-18px) rotate(-15deg) scale(1.15); }
+            75% { transform: translateX(18px) rotate(15deg) scale(1.15); }
+        }
+
+        @keyframes shake-8 {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-20px) rotate(-18deg) scale(1.2); }
+            75% { transform: translateX(20px) rotate(18deg) scale(1.2); }
+        }
+
+        @keyframes shake-9 {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-22px) rotate(-20deg) scale(1.25); }
+            75% { transform: translateX(22px) rotate(20deg) scale(1.25); }
+        }
+
+        @keyframes shake-10 {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-25px) rotate(-25deg) scale(1.3); }
+            75% { transform: translateX(25px) rotate(25deg) scale(1.3); }
+        }
+
+        /* Additional shake animations for higher levels */
+        @keyframes shake-11 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-28px) rotate(-28deg) scale(1.35); } 75% { transform: translateX(28px) rotate(28deg) scale(1.35); } }
+        @keyframes shake-12 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-30px) rotate(-30deg) scale(1.4); } 75% { transform: translateX(30px) rotate(30deg) scale(1.4); } }
+        @keyframes shake-13 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-32px) rotate(-32deg) scale(1.45); } 75% { transform: translateX(32px) rotate(32deg) scale(1.45); } }
+        @keyframes shake-14 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-35px) rotate(-35deg) scale(1.5); } 75% { transform: translateX(35px) rotate(35deg) scale(1.5); } }
+        @keyframes shake-15 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-38px) rotate(-38deg) scale(1.55); } 75% { transform: translateX(38px) rotate(38deg) scale(1.55); } }
+        @keyframes shake-16 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-40px) rotate(-40deg) scale(1.6); } 75% { transform: translateX(40px) rotate(40deg) scale(1.6); } }
+        @keyframes shake-17 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-42px) rotate(-42deg) scale(1.65); } 75% { transform: translateX(42px) rotate(42deg) scale(1.65); } }
+        @keyframes shake-18 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-45px) rotate(-45deg) scale(1.7); } 75% { transform: translateX(45px) rotate(45deg) scale(1.7); } }
+        @keyframes shake-19 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-48px) rotate(-48deg) scale(1.75); } 75% { transform: translateX(48px) rotate(48deg) scale(1.75); } }
+        @keyframes shake-20 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-50px) rotate(-50deg) scale(1.8); } 75% { transform: translateX(50px) rotate(50deg) scale(1.8); } }
+        @keyframes shake-21 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-52px) rotate(-52deg) scale(1.85); } 75% { transform: translateX(52px) rotate(52deg) scale(1.85); } }
+        @keyframes shake-22 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-55px) rotate(-55deg) scale(1.9); } 75% { transform: translateX(55px) rotate(55deg) scale(1.9); } }
+        @keyframes shake-23 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-58px) rotate(-58deg) scale(1.95); } 75% { transform: translateX(58px) rotate(58deg) scale(1.95); } }
+        @keyframes shake-24 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-60px) rotate(-60deg) scale(2); } 75% { transform: translateX(60px) rotate(60deg) scale(2); } }
+        @keyframes shake-25 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-65px) rotate(-65deg) scale(2.1); } 75% { transform: translateX(65px) rotate(65deg) scale(2.1); } }
+        @keyframes shake-26 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-70px) rotate(-70deg) scale(2.2); } 75% { transform: translateX(70px) rotate(70deg) scale(2.2); } }
+        @keyframes shake-27 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-75px) rotate(-75deg) scale(2.3); } 75% { transform: translateX(75px) rotate(75deg) scale(2.3); } }
+        @keyframes shake-28 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-80px) rotate(-80deg) scale(2.4); } 75% { transform: translateX(80px) rotate(80deg) scale(2.4); } }
+        @keyframes shake-29 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-85px) rotate(-85deg) scale(2.5); } 75% { transform: translateX(85px) rotate(85deg) scale(2.5); } }
+        @keyframes shake-30 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-90px) rotate(-90deg) scale(2.6); } 75% { transform: translateX(90px) rotate(90deg) scale(2.6); } }
+        @keyframes shake-31 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-95px) rotate(-95deg) scale(2.7); } 75% { transform: translateX(95px) rotate(95deg) scale(2.7); } }
+        @keyframes shake-32 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-100px) rotate(-100deg) scale(2.8); } 75% { transform: translateX(100px) rotate(100deg) scale(2.8); } }
+        @keyframes shake-33 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-110px) rotate(-110deg) scale(3); } 75% { transform: translateX(110px) rotate(110deg) scale(3); } }
+        @keyframes shake-34 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-120px) rotate(-120deg) scale(3.2); } 75% { transform: translateX(120px) rotate(120deg) scale(3.2); } }
+        @keyframes shake-35 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-150px) rotate(-150deg) scale(3.5); } 75% { transform: translateX(150px) rotate(150deg) scale(3.5); } }
+
+        .upgrades {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .upgrades h2 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .upgrade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .upgrade-btn {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        .upgrade-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00ff88;
+        }
+
+        .upgrade-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .mode-toggle {
+            margin: 30px 0;
+        }
+
+        .mode-btn {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .mode-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.6);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(45deg, #ff3333, #ff6666);
+            animation: pulse 1s infinite;
+        }
+
+        .warning {
+            color: #ff6b6b;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .stats {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .stat-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .anger-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .anger-label {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .progress-bar-container {
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background 0.3s ease;
+            border-radius: 20px;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .level-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .level-icon {
+            font-size: 2em;
+        }
+
+        .level-text {
+            font-size: 1.2em;
+            color: #fff;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        .jumpscare-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+        }
+
+        .jumpscare-content {
+            text-align: center;
+        }
+
+        .jumpscare-text {
+            font-size: 3em;
+            color: red;
+            font-weight: bold;
+            text-shadow: 0 0 20px red;
+            animation: flash 0.1s infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .click-effect {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00ff88;
+            animation: floatUp 0.8s ease-out forwards;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(1.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎮 Clicker Game</h1>
+        
+        <div class="currency">
+            💰 Points: <span id="points">0</span>
+        </div>
+
+        <button class="click-btn" id="clickBtn">😊</button>
+
+        <div class="anger-section">
+            <div class="anger-label">😠 Anger Level: <span id="angerText">Happy</span></div>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-text" id="progressText">0/5</div>
+            </div>
+            <div class="level-indicator">
+                <span class="level-icon" id="levelIcon">😊</span>
+                <span class="level-text" id="levelText">Level 1 - Happy</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-label">Click Power</div>
+                <div class="stat-value" id="clickPower">1</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Auto Clickers</div>
+                <div class="stat-value" id="autoClickers">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Multiplier</div>
+                <div class="stat-value" id="multiplier">1x</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Total Clicks</div>
+                <div class="stat-value" id="totalClicks">0</div>
+            </div>
+        </div>
+
+        <div class="upgrades">
+            <h2>🚀 Upgrades</h2>
+            <div class="upgrade-grid">
+                <button class="upgrade-btn" id="upgrade1" data-cost="10" data-effect="clickPower" data-value="1">
+                    💪 Click Power +1<br>Cost: 10 points
+                </button>
+                <button class="upgrade-btn" id="upgrade2" data-cost="50" data-effect="autoClicker" data-value="1">
+                    ⚡ Auto-Clicker +1<br>Cost: 50 points
+                </button>
+                <button class="upgrade-btn" id="upgrade3" data-cost="100" data-effect="multiplier" data-value="2">
+                    🔥 Multiplier x2<br>Cost: 100 points
+                </button>
+                <button class="upgrade-btn" id="upgrade4" data-cost="500" data-effect="clickPower" data-value="10">
+                    💎 Mega Click +10<br>Cost: 500 points
+                </button>
+            </div>
+        </div>
+
+        <div class="mode-toggle">
+            <button class="mode-btn" id="modeBtn">🔴 SUPER FUN MODE</button>
+            <p class="warning">⚠️ WARNING: Contains jumpscares! Only activate if you're brave!</p>
+        </div>
+    </div>
+
+    <div class="jumpscare-overlay" id="jumpscareOverlay">
+        <div class="jumpscare-content">
+            <div class="jumpscare-text">BOO! 🎃</div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let points = 0;
+        let clickPower = 1;
+        let autoClickers = 0;
+        let multiplier = 1;
+        let totalClicks = 0;
+        let superFunMode = false;
+        let autoClickerInterval = null;
+        
+        // Anger Level System (35+ levels!)
+        let angerLevel = 0;
+        let angerProgress = 0;
+        
+        // All 35 anger faces
+        const angerFaces = [
+            '😊', '😒', '😠', '😡', '🤬',      // 1-5: Basic emotions
+            '😈', '👹', '👺', '😤', '🤯',      // 6-10: Intense emotions
+            '💀', '☠️', '🔥', '💥', '⚡',      // 11-15: Dark emotions
+            '🌋', '🌪️', '🌊', '⛈️', '🌑',      // 16-20: Natural disasters
+            '🌚', '👻', '👽', '🤖', '👾',      // 21-25: Supernatural
+            '💣', '🧨', '💫', '🌠', '🌈',      // 26-30: Cosmic
+            '🌟', '✨', '☢️', '☣️', '🕳️'       // 31-35: Ultimate
+        ];
+
+        // All 35 anger labels
+        const angerLabels = [
+            'Happy', 'Annoyed', 'Angry', 'Furious', 'RAGE MODE',
+            'CRAZY', 'Demon', 'Monster', 'Huffing', 'Exploding',
+            'Lethal', 'Deadly', 'Inferno', 'Devastating', 'Thunderous',
+            'Volcanic', 'Tornadic', 'Tsunamic', 'Stormy', 'Darkness',
+            'Evil', 'Haunting', 'Alienated', 'Mechanical', 'Monstrous',
+            'Bombastic', 'Firecracker', 'Cosmic', 'Meteoric', 'Rainbow',
+            'Blazing Star', 'Sparkling', 'Nuclear', 'Biohazard', 'BLACK HOLE'
+        ];
+
+        // Color gradients for all 35 levels
+        const angerColors = [
+            'linear-gradient(45deg, #00d9ff, #00ff88)',      // Level 1: Cyan-Green
+            'linear-gradient(45deg, #ffaa00, #ffcc00)',      // Level 2: Yellow-Orange
+            'linear-gradient(45deg, #ff6600, #ff8800)',      // Level 3: Orange
+            'linear-gradient(45deg, #ff3300, #ff5500)',      // Level 4: Red-Orange
+            'linear-gradient(45deg, #ff0000, #cc0000)',      // Level 5: Red
+            'linear-gradient(45deg, #9333ea, #c084fc)',      // Level 6: Purple
+            'linear-gradient(45deg, #8b0000, #a52a2a)',      // Level 7: Dark Red
+            'linear-gradient(45deg, #4b0082, #800080)',      // Level 8: Purple-Black
+            'linear-gradient(45deg, #ff4500, #ff6347)',      // Level 9: Orange-Red
+            'linear-gradient(45deg, #ff00ff, #ff69b4)',      // Level 10: Magenta-Pink
+            'linear-gradient(45deg, #696969, #808080)',      // Level 11: Gray
+            'linear-gradient(45deg, #2f4f4f, #3f3f3f)',      // Level 12: Dark Gray
+            'linear-gradient(45deg, #ff4500, #ff8c00)',      // Level 13: Fire Orange
+            'linear-gradient(45deg, #ff8c00, #ffa500)',      // Level 14: Orange
+            'linear-gradient(45deg, #ffd700, #ffea00)',      // Level 15: Gold
+            'linear-gradient(45deg, #b22222, #dc143c)',      // Level 16: Firebrick
+            'linear-gradient(45deg, #483d8b, #6a5acd)',      // Level 17: Dark Slate
+            'linear-gradient(45deg, #1e90ff, #4169e1)',      // Level 18: Royal Blue
+            'linear-gradient(45deg, #4682b4, #5f9ea0)',      // Level 19: Steel Blue
+            'linear-gradient(45deg, #191970, #000080)',      // Level 20: Midnight Blue
+            'linear-gradient(45deg, #4b0082, #8a2be2)',      // Level 21: Indigo
+            'linear-gradient(45deg, #800080, #9932cc)',      // Level 22: Purple
+            'linear-gradient(45deg, #0000ff, #1e90ff)',      // Level 23: Blue
+            'linear-gradient(45deg, #00ced1, #20b2aa)',      // Level 24: Dark Turquoise
+            'linear-gradient(45deg, #9932cc, #ba55d3)',      // Level 25: Medium Purple
+            'linear-gradient(45deg, #ff4500, #ff6347)',      // Level 26: Orange Red
+            'linear-gradient(45deg, #ff1493, #ff69b4)',      // Level 27: Deep Pink
+            'linear-gradient(45deg, #da70d6, #ee82ee)',      // Level 28: Orchid
+            'linear-gradient(45deg, #ff1493, #ff00ff)',      // Level 29: Deep Pink
+            'linear-gradient(45deg, #ff00ff, #ff69b4)',      // Level 30: Magenta
+            'linear-gradient(45deg, #ffd700, #ffb700)',      // Level 31: Gold
+            'linear-gradient(45deg, #ffb6c1, #ff69b4)',      // Level 32: Light Pink
+            'linear-gradient(45deg, #ff4500, #ff8c00)',      // Level 33: Nuclear Orange
+            'linear-gradient(45deg, #9400d3, #8b008b)',      // Level 34: Dark Violet
+            'linear-gradient(45deg, #000000, #1a1a2e)'       // Level 35: BLACK HOLE
+        ];
+
+        // Progress bar colors for all levels
+        const barColors = [
+            '#00ff88', '#ffaa00', '#ff6600', '#ff3300', '#ff0000',
+            '#9333ea', '#8b0000', '#4b0082', '#ff4500', '#ff00ff',
+            '#696969', '#2f4f4f', '#ff4500', '#ff8c00', '#ffd700',
+            '#b22222', '#483d8b', '#1e90ff', '#4682b4', '#191970',
+            '#4b0082', '#800080', '#0000ff', '#00ced1', '#9932cc',
+            '#ff4500', '#ff1493', '#da70d6', '#ff1493', '#ff00ff',
+            '#ffd700', '#ffb6c1', '#ff4500', '#9400d3', '#000000'
+        ];
+
+        // Shake animations for all 35 levels
+        const shakeAnimations = [
+            '', 'shake-1', 'shake-2', 'shake-3', 'shake-4', 'shake-5',
+            'shake-6', 'shake-7', 'shake-8', 'shake-9', 'shake-10',
+            'shake-11', 'shake-12', 'shake-13', 'shake-14', 'shake-15',
+            'shake-16', 'shake-17', 'shake-18', 'shake-19', 'shake-20',
+            'shake-21', 'shake-22', 'shake-23', 'shake-24', 'shake-25',
+            'shake-26', 'shake-27', 'shake-28', 'shake-29', 'shake-30',
+            'shake-31', 'shake-32', 'shake-33', 'shake-34', 'shake-35'
+        ];
+        
+        // Progress bar requirements for each level (increases by 5 each level)
+        const progressRequirements = Array.from({length: 35}, (_, i) => (i + 1) * 5);
+
+        // DOM Elements
+        const pointsDisplay = document.getElementById('points');
+        const clickBtn = document.getElementById('clickBtn');
+        const clickPowerDisplay = document.getElementById('clickPower');
+        const autoClickersDisplay = document.getElementById('autoClickers');
+        const multiplierDisplay = document.getElementById('multiplier');
+        const totalClicksDisplay = document.getElementById('totalClicks');
+        const modeBtn = document.getElementById('modeBtn');
+        const jumpscareOverlay = document.getElementById('jumpscareOverlay');
+        const angerText = document.getElementById('angerText');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const levelIcon = document.getElementById('levelIcon');
+        const levelText = document.getElementById('levelText');
+
+        // Update Display
+        function updateDisplay() {
+            pointsDisplay.textContent = points;
+            clickPowerDisplay.textContent = clickPower;
+            autoClickersDisplay.textContent = autoClickers;
+            multiplierDisplay.textContent = multiplier + 'x';
+            totalClicksDisplay.textContent = totalClicks;
+            
+            // Update upgrade buttons
+            document.querySelectorAll('.upgrade-btn').forEach(btn => {
+                const cost = parseInt(btn.dataset.cost);
+                btn.disabled = points < cost;
+            });
+
+            // Update progress bar
+            const currentRequirement = progressRequirements[Math.min(angerLevel, 34)];
+            const progressPercentage = (angerProgress / currentRequirement) * 100;
+            progressFill.style.width = progressPercentage + '%';
+            
+            // Update progress text
+            progressText.textContent = angerProgress + '/' + currentRequirement;
+            
+            // Change progress bar color based on anger level
+            progressFill.style.background = barColors[angerLevel];
+        }
+
+        // Update Angry Face
+        function updateAngryFace() {
+            clickBtn.textContent = angerFaces[angerLevel];
+            clickBtn.style.background = angerColors[angerLevel];
+            angerText.textContent = angerLabels[angerLevel];
+            levelIcon.textContent = angerFaces[angerLevel];
+            levelText.textContent = 'Level ' + (angerLevel + 1) + ' - ' + angerLabels[angerLevel];
+        }
+
+        // Apply Shake Animation
+        function applyShake() {
+            const shakeClass = shakeAnimations[Math.min(angerLevel + 1, 35)];
+            if (shakeClass) {
+                clickBtn.style.animation = 'none';
+                setTimeout(() => {
+                    clickBtn.style.animation = `${shakeClass} 0.3s ease-in-out`;
+                }, 10);
+            }
+        }
+
+        // Click Handler
+        clickBtn.addEventListener('click', (e) => {
+            // Get current progress requirement
+            const currentRequirement = progressRequirements[Math.min(angerLevel, 34)];
+            
+            // Increase progress
+            angerProgress++;
+            
+            // Check if progress bar is full
+            if (angerProgress >= currentRequirement) {
+                // Reset progress
+                angerProgress = 0;
+                
+                // Advance to next anger level if not at max
+                if (angerLevel < 34) {
+                    angerLevel++;
+                    updateAngryFace();
+                }
+            }
+            
+            // Calculate earned points using clickPower
+            const earnedPoints = clickPower * multiplier;
+            points += earnedPoints;
+            totalClicks++;
+            
+            // Create click effect
+            const clickEffect = document.createElement('div');
+            clickEffect.className = 'click-effect';
+            clickEffect.textContent = '+' + earnedPoints;
+            clickEffect.style.left = (e.pageX - 20) + 'px';
+            clickEffect.style.top = (e.pageY - 40) + 'px';
+            document.body.appendChild(clickEffect);
+            
+            setTimeout(() => clickEffect.remove(), 800);
+            
+            // Apply shake
+            applyShake();
+            
+            // Super fun mode jumpscare
+            if (superFunMode && Math.random() < 0.1) {
+                triggerJumpScare();
+            }
+            
+            updateDisplay();
+        });
+
+        // Trigger Jumpscare
+        function triggerJumpScare() {
+            jumpscareOverlay.style.display = 'flex';
+            
+            // Shake effect
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 300);
+            
+            // Random scary messages
+            const scaryMessages = [
+                'BOO! 🎃',
+                'GOTCHA! 👻',
+                'SURPRISE! 😱',
+                'SCARED? 😨',
+                'MUAHAHA! 🦇',
+                'YOU CANNOT ESCAPE! 💀',
+                'THE ANGER GROWS! 😈',
+                'LEVEL UP! 🆙',
+                'RAGE UNLEASHED! 🔥',
+                'BLACK HOLE AWAITS! 🕳️'
+            ];
+            const randomMessage = scaryMessages[Math.floor(Math.random() * scaryMessages.length)];
+            document.querySelector('.jumpscare-text').textContent = randomMessage;
+            
+            // Close after 2 seconds or on click
+            const closeJumpscare = () => {
+                jumpscareOverlay.style.display = 'none';
+                jumpscareOverlay.removeEventListener('click', closeJumpscare);
+            };
+            
+            jumpscareOverlay.addEventListener('click', closeJumpscare);
+            setTimeout(closeJumpscare, 2000);
+        }
+
+        // Mode Toggle with jumpscares ON and OFF
+        modeBtn.addEventListener('click', () => {
+            if (!superFunMode) {
+                // Turning ON - show confirmation then jumpscare
+                if (confirm('WARNING: Super fun mode contains jumpscares! Are you sure?')) {
+                    superFunMode = true;
+                    modeBtn.classList.add('active');
+                    modeBtn.textContent = '🔴 SUPER FUN MODE - ACTIVE';
+                    
+                    // Trigger jumpscare when turning mode ON
+                    triggerJumpScare();
+                }
+            } else {
+                // Turning OFF - show jumpscare
+                superFunMode = false;
+                modeBtn.classList.remove('active');
+                modeBtn.textContent = '🔴 SUPER FUN MODE';
+                
+                // Trigger jumpscare when turning mode OFF
+                triggerJumpScare();
+            }
+        });
+
+        // Upgrades
+        document.querySelectorAll('.upgrade-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cost = parseInt(btn.dataset.cost);
+                const effect = btn.dataset.effect;
+                const value = parseInt(btn.dataset.value);
+                
+                if (points >= cost) {
+                    points -= cost;
+                    
+                    switch(effect) {
+                        case 'clickPower':
+                            clickPower += value;
+                            break;
+                        case 'autoClicker':
+                            autoClickers += value;
+                            if (autoClickerInterval) clearInterval(autoClickerInterval);
+                            autoClickerInterval = setInterval(() => {
+                                points += autoClickers * multiplier;
+                                updateDisplay();
+                            }, 1000);
+                            break;
+                        case 'multiplier':
+                            multiplier *= value;
+                            break;
+                    }
+                    
+                    updateDisplay();
+                }
+            });
+        });
+
+        // Initial update
+        updateDisplay();
+        updateAngryFace();
+    </script>
+</body>
+</html>
